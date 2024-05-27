@@ -13,6 +13,9 @@ class KreaticCommon {
   static DateTime startOfDay(DateTime selectedDate) {
     return DateTime(selectedDate.year, selectedDate.month, selectedDate.day);
   }
+  static DateTime endOfDay(DateTime selectedDate) {
+    return DateTime(selectedDate.year, selectedDate.month, selectedDate.day, 23, 59, 59, 999);
+  }
 
   static DateTime tomorrow(DateTime selectedDate) {
     return DateTime(selectedDate.year, selectedDate.month, selectedDate.day)
