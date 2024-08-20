@@ -3,6 +3,7 @@ import 'package:injectable/injectable.dart';
 import 'package:kreatic_common/kreatic_common.config.dart';
 
 export 'src/common.dart' show KreaticCommon;
+export 'src/core/services/interface/i_age_calculator_service.dart' show IAgeCalculatorService;
 // Create a "main" library file directly under lib, lib/<package-name>.dart, that exports all of the public APIs.
 
 final getIt = GetIt.instance;
