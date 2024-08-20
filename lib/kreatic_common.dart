@@ -1,2 +1,21 @@
+import 'package:get_it/get_it.dart';
+import 'package:injectable/injectable.dart';
+import 'package:kreatic_common/kreatic_common.config.dart';
+
 export 'src/common.dart' show KreaticCommon;
 // Create a "main" library file directly under lib, lib/<package-name>.dart, that exports all of the public APIs.
+
+final getIt = GetIt.instance;
+
+@InjectableInit(
+  initializerName: 'init', 
+  preferRelativeImports: false, 
+  asExtension: true, 
+)
+class KreaticCommon {
+  KreaticCommon() {
+    configureDependencies();
+  }
+
+  void configureDependencies() => getIt.init();
+}

@@ -1,7 +1,6 @@
 name: kreatic_common
 description: "Project that contains common widgets, utilities, and services for Kreatic projects."
 version: 0.0.1
-homepage:
 
 environment:
   sdk: '>=3.4.0 <4.0.0'
