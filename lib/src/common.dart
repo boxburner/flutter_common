@@ -1,6 +1,6 @@
 import 'package:intl/intl.dart';
 
-class KreaticCommon {
+class KrCommon {
   static final DateFormat formaterForDay = DateFormat('dd.MM.yyyy');
   static final DateFormat formaterForHour = DateFormat('HH:mm');
   static final DateFormat formaterForFile = DateFormat('HHmmss');
