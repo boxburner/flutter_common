@@ -7,7 +7,7 @@ export 'src/core/services/interface/i_age_calculator_service.dart' show IAgeCalc
 export 'src/presentation/kreatic_text_validator.dart' show KreaticTextValidator;
 // Create a "main" library file directly under lib, lib/<package-name>.dart, that exports all of the public APIs.
 
-final getIt = GetIt.instance;
+final krCommonGetIt = GetIt.instance;
 
 @InjectableInit(
   initializerName: 'init', 
@@ -19,5 +19,5 @@ class KreaticCommon {
     configureDependencies();
   }
 
-  void configureDependencies() => getIt.init();
+  void configureDependencies() => krCommonGetIt.init();
 }
