@@ -9,6 +9,7 @@ class KrCommon {
   static final DateTime infinityDate = DateTime(4999, 1, 1);
   static final RegExp decimalRegex = RegExp(r'^(\d+)?\.?\d{0,2}');
 
+
   static DateTime startOfDay(DateTime selectedDate) {
     return DateTime(selectedDate.year, selectedDate.month, selectedDate.day);
   }
@@ -31,3 +32,5 @@ class KrCommon {
     return text.replaceRange(length, text.length, omission);
   }
 }
+
+

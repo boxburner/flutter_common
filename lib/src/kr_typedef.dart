@@ -1,0 +1,1 @@
+typedef NullableDateCallback = void Function(DateTime? date);
