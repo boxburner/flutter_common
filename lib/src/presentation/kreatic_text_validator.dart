@@ -1,7 +1,7 @@
 
 class KreaticTextValidator {
   static String? min3LettersValidation(String? value) {
-    if (value == null || value.isEmpty) {
+    if (value == null || value.trim().length < 3) {
       return 'Veuillez remplir ce champ avec au minimum 3 caractères';
     }
     return null;
@@ -25,12 +25,13 @@ class KreaticTextValidator {
   }
 
   static String? validatePhone(String? value) {
-    String patttern = r'(^(?:[+0]9)?[0-9]{10,12}$)';
-    RegExp regExp = RegExp(patttern);
+    // Format international (+41 79…, 0041 79…) ou national à 10 chiffres
+    // (079…). Espaces, points, tirets et parenthèses sont ignorés.
+    final regExp = RegExp(r'^(?:(?:\+|00)[1-9]\d{6,14}|0\d{9})$');
 
     if (value == null || value.isEmpty) {
       return 'Please enter mobile number';
-    } else if (!regExp.hasMatch(value)) {
+    } else if (!regExp.hasMatch(value.replaceAll(RegExp(r'[\s.\-()]'), ''))) {
       return 'Please enter valid mobile number';
     }
     return null;
