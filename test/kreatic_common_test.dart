@@ -1,8 +1,21 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:get_it/get_it.dart';
+import 'package:injectable/injectable.dart' show GetItHelper;
 import 'package:kreatic_common/kreatic_common.dart';
 
 void main() {
+  group('KreaticCommonPackageModule', () {
+    test("inscrit les services dans le conteneur fourni, pas dans GetIt.instance",
+        () async {
+      final getIt = GetIt.asNewInstance();
+      await KreaticCommonPackageModule().init(GetItHelper(getIt));
+
+      expect(getIt<IAgeCalculatorService>(), isA<AgeCalculatorService>());
+      expect(GetIt.instance.isRegistered<IAgeCalculatorService>(), isFalse);
+    });
+  });
+
   group('AgeCalculatorService', () {
     const service = AgeCalculatorService();
     final now = DateTime(2026, 6, 15);
