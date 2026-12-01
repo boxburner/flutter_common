@@ -29,7 +29,7 @@ Pour monter de version, changer le tag puis lancer `flutter pub upgrade kreatic_
 | `KrCommon` | Formats de date (`dd.MM.yyyy`, `HH:mm`…), dates sentinelles (`never`, `infinityDate`), `startOfDay`, `endOfDay`, `tomorrow`, `truncate` |
 | `NullableDateFormat` | Extension `DateFormat.formatNullable(DateTime?)` avec texte de remplacement |
 | `KrDatePicker` | `FormField<DateTime>` avec sélection de date et, en option, d'heure |
-| `KreaticTextValidator` | Validateurs de formulaire : texte, chiffres, nombre, téléphone, email |
+| `KreaticTextValidator` | Validateurs de formulaire : champ obligatoire, 3 caractères minimum, chiffres, nombre, téléphone, email |
 | `IAgeCalculatorService` / `AgeCalculatorService` | Calcul d'âge à partir d'une date de naissance |
 | `KreaticCommonPackageModule` | Module `injectable` qui inscrit les services du package dans le conteneur de l'app |
 | `NullableDateCallback` | `typedef void Function(DateTime?)` |
@@ -65,6 +65,7 @@ KrDatePicker(
   firstDate: DateTime(1900),
   lastDate: DateTime.now(),
   validator: (d) => d == null ? 'Champ requis' : null,
+  clearable: true, // bouton pour vider la date, onTap(null)
   onTap: (date) => print(date),
 )
 ```

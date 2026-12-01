@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.1
+
+- `KreaticTextValidator.requiredValidation` : champ obligatoire sans contrainte de longueur, pour les noms et prénoms courts que `min3LettersValidation` refuse depuis 0.1.0.
+- `KrDatePicker` : paramètre `clearable` (faux par défaut) qui affiche un bouton pour vider la date et appelle `onTap(null)`. Depuis 0.1.0, annuler le sélecteur ne vide plus le champ ; ce bouton redonne un moyen explicite de le faire.
+
 ## 0.1.0
 
 **Changements incompatibles**

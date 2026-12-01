@@ -1,6 +1,6 @@
 name: kreatic_common
 description: "Project that contains common widgets, utilities, and services for Kreatic projects."
-version: 0.1.0
+version: 0.1.1
 publish_to: none
 
 environment:

@@ -1,5 +1,15 @@
 
 class KreaticTextValidator {
+  /// Champ obligatoire : refuse une valeur vide ou composée uniquement
+  /// d'espaces, sans contrainte de longueur (adapté aux noms et prénoms
+  /// courts : « Li », « Jo »…).
+  static String? requiredValidation(String? value) {
+    if (value == null || value.trim().isEmpty) {
+      return 'Veuillez remplir ce champ';
+    }
+    return null;
+  }
+
   static String? min3LettersValidation(String? value) {
     if (value == null || value.trim().length < 3) {
       return 'Veuillez remplir ce champ avec au minimum 3 caractères';

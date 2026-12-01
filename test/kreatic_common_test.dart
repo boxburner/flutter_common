@@ -35,6 +35,14 @@ void main() {
   });
 
   group('KreaticTextValidator', () {
+    test('requiredValidation refuse seulement le vide', () {
+      expect(KreaticTextValidator.requiredValidation(null), isNotNull);
+      expect(KreaticTextValidator.requiredValidation(''), isNotNull);
+      expect(KreaticTextValidator.requiredValidation('   '), isNotNull);
+      expect(KreaticTextValidator.requiredValidation('Li'), isNull);
+      expect(KreaticTextValidator.requiredValidation('A'), isNull);
+    });
+
     test('min3LettersValidation exige 3 caractères', () {
       expect(KreaticTextValidator.min3LettersValidation('ab'), isNotNull);
       expect(KreaticTextValidator.min3LettersValidation('   '), isNotNull);
@@ -63,13 +71,16 @@ void main() {
 
   group('KrDatePicker', () {
     Future<GlobalKey<FormFieldState<DateTime>>> pump(
-        WidgetTester tester, DateTime? initialValue) async {
+        WidgetTester tester, DateTime? initialValue,
+        {bool clearable = false, NullableDateCallback? onTap}) async {
       final key = GlobalKey<FormFieldState<DateTime>>();
       await tester.pumpWidget(MaterialApp(
         home: Scaffold(
           body: KrDatePicker(
             key: key,
             initialValue: initialValue,
+            clearable: clearable,
+            onTap: onTap,
             firstDate: DateTime(2000),
             lastDate: DateTime(2030),
           ),
@@ -93,6 +104,29 @@ void main() {
       await tester.pumpAndSettle();
       expect(key.currentState!.value, DateTime(2026, 3, 4));
       expect(find.text('04.03.2026'), findsOneWidget);
+    });
+
+    testWidgets("sans clearable, pas de bouton d'effacement", (tester) async {
+      await pump(tester, DateTime(2026, 3, 4));
+      expect(find.byIcon(Icons.clear), findsNothing);
+    });
+
+    testWidgets('clearable : le bouton vide le champ et appelle onTap(null)',
+        (tester) async {
+      final calls = <DateTime?>[];
+      final key = await pump(tester, DateTime(2026, 3, 4),
+          clearable: true, onTap: calls.add);
+      await tester.tap(find.byIcon(Icons.clear));
+      await tester.pump();
+      expect(key.currentState!.value, isNull);
+      expect(calls, [null]);
+      expect(find.byIcon(Icons.clear), findsNothing);
+    });
+
+    testWidgets('clearable : pas de bouton tant que le champ est vide',
+        (tester) async {
+      await pump(tester, null, clearable: true);
+      expect(find.byIcon(Icons.clear), findsNothing);
     });
   });
 }
