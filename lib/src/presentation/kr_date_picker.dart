@@ -6,7 +6,8 @@ import 'package:kreatic_common/src/kr_typedef.dart';
 /// ([showHour]).
 ///
 /// [onTap] est appelé avec la date choisie ; annuler le sélecteur ne modifie
-/// pas la valeur.
+/// pas la valeur. Avec [clearable], un bouton permet de vider le champ :
+/// [onTap] est alors appelé avec `null`.
 class KrDatePicker extends FormField<DateTime> {
   KrDatePicker({
     super.key,
@@ -21,6 +22,7 @@ class KrDatePicker extends FormField<DateTime> {
     double minWidth = 0,
     bool showHour = false,
     Color? backgroundColor,
+    bool clearable = false,
   }) : super(
           builder: (FormFieldState<DateTime> state) {
             final value = state.value;
@@ -88,6 +90,15 @@ class KrDatePicker extends FormField<DateTime> {
                           state.didChange(pickedDate);
                         },
                       ),
+                      if (clearable && hasValue)
+                        IconButton(
+                          icon: const Icon(Icons.clear),
+                          tooltip: 'Effacer la date',
+                          onPressed: () {
+                            onTap?.call(null);
+                            state.didChange(null);
+                          },
+                        ),
                     ],
                   ),
                   if (showHour)
