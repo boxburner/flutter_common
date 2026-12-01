@@ -1,11 +1,5 @@
 import 'package:injectable/injectable.dart';
-
-/// Calcule un âge en années révolues.
-abstract interface class IAgeCalculatorService {
-  /// Âge à la date [now] (aujourd'hui par défaut) d'une personne née le
-  /// [birthDate].
-  int getAgeFromDateTime(DateTime birthDate, {DateTime? now});
-}
+import 'package:kreatic_common/src/core/services/interface/i_age_calculator_service.dart';
 
 /// Implémentation par défaut, inscrite par `KreaticCommonPackageModule`.
 @Injectable(as: IAgeCalculatorService)
