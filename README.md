@@ -4,8 +4,10 @@ Widgets, utilitaires et services partagés entre les projets Kreatic.
 
 ## Prérequis
 
-- Dart SDK `>=3.8.0 <4.0.0`
-- Flutter `>=3.32.0`
+- Dart SDK `^3.9.0`
+- Flutter `>=3.35.0`
+
+Pour développer le package (génération de code), il faut Dart ≥3.12 à cause de `injectable_generator`.
 
 ## Installation
 
